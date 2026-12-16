@@ -63,6 +63,11 @@ const iniciar = caja => {
   };
   sitios.forEach(([g]) => ['pointerenter', 'focus', 'click'].forEach(e => g.addEventListener(e, () => elegir(g))));
   elegir(sitios[0][0]);
+  // la lista de al lado señala el lugar en el mapa
+  caja.parentElement.querySelectorAll('[data-ir]').forEach(li => {
+    const par = sitios.find(([g]) => g.dataset.lugar === li.dataset.ir);
+    if (par) li.addEventListener('pointerenter', () => elegir(par[0]));
+  });
 
   const orden = { mas: () => ir(zoom(1 / PASO, ...hacia())), menos: () => ir(zoom(PASO, ...hacia())), centro: () => { ir(inicio()); movido = false; } };
   caja.querySelectorAll('[data-mapa-boton]').forEach(b => b.addEventListener('click', orden[b.dataset.mapaBoton]));

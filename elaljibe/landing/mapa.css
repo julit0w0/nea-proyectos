@@ -28,3 +28,35 @@
 .e .mapa-aviso,.f .mapa-aviso{border-radius:10px}
 .mapa .credito{position:absolute;left:12px;bottom:10px;font-size:12px;line-height:1;padding:5px 8px;background:rgb(255 255 255/.82);color:var(--m-suave);text-decoration:none}.mapa .credito:hover{text-decoration:underline}
 @media (max-width:820px){.mapa-svg text{font-size:13px}.mapa-svg .dist{font-size:12px}.mapa{height:min(104vw,62svh);touch-action:pan-y}}
+/* D y F: mapa amplio. La tierra tiene el color de la sección y los bordes se funden, como en Hotel Tierra Colorada */
+@font-face{font-family:Caveat;src:url(fuentes/caveat.woff2) format("woff2");font-weight:600;font-display:swap}
+.d{--m-bajo:#dbe7d5;--m-eje:#6fa0a8;--m-mano:#1f4d35}.f{--m-bajo:#e6c53f;--m-eje:#2f8a7d;--m-mano:#0f4f2f}
+.d .amplio{--m-tierra:#eef3ec;--m-borde:#d3dfcf;--m-agua:#a9ced3;--m-monte:#547f5c;--m-orla:#cbddc3;--m-parque:#b3d0a5;--m-cartel:#f8fbf6}
+.f .amplio{--m-tierra:#f9bd1f;--m-borde:#e5a70c;--m-calle:#ffe9a6;--m-agua:#86cfc2;--m-monte:#1c6b41;--m-orla:#c5bf45;--m-parque:#8fb544;--m-arena:#fff0b8;--m-suave:#23513a;--m-cartel:#ffd257}
+.donde-esta{--lado:clamp(400px,33vw,640px);position:relative;display:grid;align-items:center;min-height:min(48vw,86svh);padding:clamp(48px,4.2vw,100px) var(--margen);overflow:hidden}
+.donde-esta .lado{position:relative;width:var(--lado)}
+.donde-esta h2{white-space:nowrap}
+.direccion{display:flex;gap:10px;margin-top:1em}.direccion .ico{flex:none;margin-top:.15em}
+.cercanos{list-style:none;padding:0;margin:clamp(14px,1.4vw,28px) 0 0}
+.cercanos li{display:flex;align-items:center;gap:14px;padding:clamp(6px,.5vw,9px) 0;border-bottom:1px solid var(--m-borde,#d3dfcf);line-height:1.25}.donde-esta .cercanos li{font-size:clamp(16px,1vw,22px)}
+.f .cercanos li{border-color:rgb(13 59 36/.22)}
+.cercanos i{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgb(22 36 28/.25);border-radius:7px}.cercanos svg{width:19px;height:19px;margin:0;stroke-width:1.7}
+.cercanos b{margin-left:auto;font-size:.92em;font-weight:700;white-space:nowrap}
+.donde-esta #consulta{margin-top:clamp(18px,1.6vw,34px)}
+.mapa.amplio{position:absolute;inset:0 0 0 calc(var(--margen) + var(--lado));height:auto;border-radius:0}
+.amplio .mapa-svg{mask:linear-gradient(90deg,transparent 2%,#000 24%),linear-gradient(transparent,#000 8%,#000 95%,transparent);mask-composite:intersect}
+.bajo{fill:var(--m-bajo)}.eje{fill:none;stroke:var(--m-eje);stroke-width:1.3;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.amplio .agua{stroke:var(--m-eje);stroke-opacity:.5;stroke-width:1;vector-effect:non-scaling-stroke}.amplio .arroyo{stroke-width:2;vector-effect:non-scaling-stroke}
+.amplio .ruta:is([data-ruta=punta-norte],[data-ruta=plaza]){opacity:1}
+.amplio .rotulo text:first-child,.amplio .cartel text:first-of-type{font-size:15px;letter-spacing:.09em;text-transform:uppercase}
+.amplio .mapa-svg .dist,.amplio .dist{font-size:14px}.amplio .disco{stroke:none;r:16.5px}
+.rayos{fill:none!important;stroke:var(--m-pin)!important;stroke-width:2.2!important;stroke-linecap:round}
+.amplio .mano text{font-family:Caveat,cursive;font-size:27px;font-weight:600;letter-spacing:0;fill:var(--m-mano);stroke:none}.mano path{fill:none;stroke:var(--m-mano);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.amplio .mapa-botones button{width:38px;height:38px;border-radius:50%}.amplio .mapa-botones{right:20px;bottom:20px}
+.amplio .mapa-aviso{left:auto;right:70px;bottom:26px;padding:0;background:none;font-size:13px;opacity:.85}
+.amplio .credito{left:auto;right:70px;bottom:10px;background:none;padding:0}
+@media (max-width:820px){.donde-esta{padding:56px 0 0;min-height:0}.donde-esta .lado{width:auto;padding:0 var(--margen)}
+  .mapa.amplio{position:relative;inset:auto;order:2;height:min(112vw,66svh);margin-top:20px}.amplio .mapa-svg{mask:linear-gradient(transparent,#000 7%)}
+  .cercanos li{gap:11px}.cercanos b{font-size:14.5px}
+  .amplio .rotulo text:first-child,.amplio .cartel text:first-of-type{font-size:12.5px;letter-spacing:.05em}.amplio .mapa-svg .dist,.amplio .dist{font-size:12px}
+  .amplio .mapa-aviso{opacity:0}.avisa.amplio .mapa-aviso{opacity:1}}
