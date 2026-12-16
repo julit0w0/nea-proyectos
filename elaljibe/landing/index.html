@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><title>El Aljibe</title>
+<script>
+  // ?v=d|e|f|g abre la propuesta; el resto de los parámetros pasa igual
+  const q = new URLSearchParams(location.search), v = ['d', 'e', 'f', 'g'].includes(q.get('v')) ? q.get('v') : 'd';
+  q.delete('v');
+  location.replace(v + '/index.html' + (q.size ? '?' + q : ''));
+</script></head><body></body></html>

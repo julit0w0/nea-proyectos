@@ -1,0 +1,37 @@
+/* Interacción de D, E, F y G: las fotos se agrandan al pasar el mouse. En pantallas táctiles lo hace la que queda en el centro (pagina.js). */
+:root{--sale:cubic-bezier(.2,.75,.2,1)}
+.fila .marco-foto,.al{transition:transform .7s var(--sale)}
+.marco-foto img{transition:transform 1.1s var(--sale)}
+.anima .marco-foto:not(.visto) img{transform:scale(1.14)} /* al entrar en pantalla la foto se acomoda */
+.gota{transition:width .6s var(--sale),height .6s var(--sale),margin .6s var(--sale),transform .6s var(--sale)}
+.centro.marco-foto{transform:scale(1.04)}.gota.centro{transform:scale(1.1)}
+.enviar:active,.ir:active,.donde a:active{transform:scale(.97)}
+.cabecera nav a[aria-current]{background-size:100% 2px}
+.incluye .ico{transition:transform .45s var(--sale),background .3s,color .3s}
+.pasa button{transition:border-color .25s}
+@media (min-width:821px){
+  /* ternas en flex: la foto que se mira gana ancho y las vecinas se lo ceden */
+  .terna,.trio{display:flex}.terna figure,.trio figure{flex:1 1 0;min-width:0;transition:flex-grow .7s var(--sale)}
+  .d .terna figure:nth-child(2){flex-grow:1.12}.g .cabanas .trio figure:nth-child(2){flex-grow:1.5}
+  .e .cabanas .trio{display:grid}
+  .ren{display:block;white-space:nowrap}
+  /* alto fijo: al crecer la foto, los renglones se abren hacia arriba y abajo sin mover la página */
+  .e .intro h2{max-width:none;height:4.32em;display:flex;flex-direction:column;justify-content:center;margin-bottom:.75em}.ren{flex:none}
+  /* cápsula: el radio es la mitad justa del alto, para que se pierda de forma pareja */
+  .e .fila .marco-foto{border-radius:min(13.5vw,27svh);transition:transform 1.1s cubic-bezier(.45,.05,.3,1),border-radius 1.1s cubic-bezier(.45,.05,.3,1)}
+  .e .fila .marco-foto.centro{border-radius:0}
+}
+@media (hover:hover){
+  .fila .marco-foto:hover{transform:scale(1.05)}
+  .al:hover{transform:scale(1.04)}.ventana .foto{transition:transform 1.2s var(--sale)}.ventana:hover .foto{transform:scale(1.03)}
+  figure:hover .marco-foto img{transform:scale(1.03)}
+  .incluye li:hover .ico{transform:translateY(-4px)}.e .incluye li:hover .ico{background:var(--verde);color:#fff}
+  .pasa button:hover{border-color:#fff}
+}
+@media (min-width:821px) and (hover:hover){
+  .gota:hover{width:4.9em;height:2.3em}
+  .e .fila .marco-foto:hover{transform:scale(1.1);border-radius:0}
+  .d .terna figure:hover,.d .trio figure:hover,.e .trio figure:hover,.f .terna figure:hover,.f .trio figure:hover,.g .terna figure:hover,.g .lugar .trio figure:hover{flex-grow:1.4}
+  .g .cabanas .trio figure:hover{flex-grow:1.6}.g .cabanas .trio figure:nth-child(2):hover{flex-grow:1.95}
+  .e .cabanas figure:hover .marco-foto img{transform:scale(1.06)}
+}

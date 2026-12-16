@@ -1,0 +1,36 @@
+/* E · El río: azul del río, celeste y blanco; letra fina en mayúsculas, píldoras y fotos en cápsula. Referencia de tono: Marina Badalona. */
+@font-face{font-family:Uncut;src:url(../fuentes/uncutsans-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Uncut;src:url(../fuentes/uncutsans-medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Uncut;src:url(../fuentes/uncutsans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+body{font-family:Uncut,system-ui,sans-serif;color:#0c2c4d;--verde:#1258a8;--suave:#e4eff9;--amarillo:#f7c02e;--linea:#c7d9ea;--cal-tinta:#0c2c4d;--cal-acento:#f7c02e}
+h1,h2,.donde p,.menu nav a,.nota b,.resenas blockquote{font-family:Uncut,sans-serif;font-weight:300;letter-spacing:-.015em}
+h1,h2,.donde p{text-transform:uppercase}
+h2{font-size:clamp(31px,3.3vw,76px);line-height:1.1}
+.cabecera.baja{color:#0c2c4d}.cabecera .ir{border-radius:99px;padding-inline:24px}
+.hero::after{background:linear-gradient(rgb(6 34 66/.62),rgb(6 34 66/.3) 46%,transparent 66%,rgb(6 34 66/.42))}
+.consulta .campo{border-radius:99px;padding-inline:24px;background:rgb(6 34 66/.5)}.enviar{border-radius:99px;color:#0c2c4d}
+.calendario,dialog.mensaje{border-radius:22px}.dias .punta{border-radius:99px}
+.cierre .campo{background:#fff;border-color:#86abd0}
+.incluye .ico{box-sizing:content-box;padding:15px;border-radius:50%;background:#fff;width:clamp(28px,2vw,42px)}.incluye span{color:#33536f}
+.marco-foto{border-radius:20px}
+.intro{background:var(--verde);color:#fff}
+.gota{display:inline-block;vertical-align:middle;width:2.75em;height:1.24em;object-fit:cover;margin:.1em .12em}
+.intro h2{font-size:clamp(35px,4.7vw,108px);line-height:1.22;max-width:16.5em}
+.cabanas{padding-top:clamp(72px,7vw,150px)}
+.resenas{background:#fff;padding-top:0}.nota span{color:#eeb116}
+@media (min-width:821px){
+  .hero .foto{object-position:50% 58%}
+  .texto{text-align:left;left:var(--margen);right:var(--margen);padding:0;top:max(19%,122px)}
+  h1{font-size:clamp(52px,min(7.5vw,13vh),190px);line-height:1.02}h1 span{display:block}h1 span+span{margin-left:1.35em}
+  .texto p{margin:1.3em 0 0 .3em}
+  .hero>.consulta{left:var(--margen);translate:none}
+  .cabanas .trio{grid-template-columns:1.62fr 1fr;grid-template-rows:auto auto}.cabanas figure:first-child{grid-row:1/3;display:flex;flex-direction:column}
+  .cabanas .trio .marco-foto{height:min(20vw,34svh)}.cabanas figure:first-child .marco-foto{flex:1;height:auto;min-height:0;position:relative}.cabanas figure:first-child img{position:absolute;inset:0}
+  .fila .marco-foto{height:min(27vw,54svh)}
+  .sobre{margin:0 clamp(12px,1.4vw,30px);border-radius:28px}.sobre h2{font-size:clamp(36px,min(4.6vw,9svh),112px);max-width:10em}
+  }
+@media (max-width:820px){h1{font-size:clamp(38px,11.6vw,84px);line-height:1.06}.hero>.foto{object-position:62% 60%}.consulta .campo{padding-inline:15px}.intro h2{font-size:clamp(33px,9.2vw,68px)}.consulta{flex-wrap:wrap}.hero .enviar{flex:1 0 100%}.hero .campo{flex:1}}
+/* pie: el logo a todo el ancho (referencia: Lantern, footer.design) */
+.pie{background:linear-gradient(#1258a8,#2f86d6);padding-bottom:clamp(14px,1.4vw,30px)}
+.pie-bajo{border:0;flex-direction:column-reverse;align-items:stretch;gap:clamp(20px,2.4vw,50px);margin-top:clamp(56px,6vw,130px);padding-top:0}
+.pie .pie-bajo .marca{width:100%}

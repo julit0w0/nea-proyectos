@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El Aljibe · Propuestas de sitio</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f4f2;color:#1b1b18}
+  main{padding:28px 24px 60px}
+  h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.02em}
+  .bajada{margin:0 0 24px;color:#5d5c55;max-width:70em}
+  h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;margin:32px 0 12px}
+  .fila{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .col b{display:block;font-size:1.05rem;margin-bottom:2px}
+  .col > span{display:block;font-size:.88rem;color:#5d5c55;margin-bottom:8px;min-height:5.5em}
+  .col a{color:#1b1b18}
+  .reco{display:inline-block;font-size:.72rem;font-weight:600;background:#1b1b18;color:#fff;padding:1px 7px;margin-left:6px;vertical-align:2px}
+  .marco{position:relative;width:100%;overflow:hidden;border:1px solid #d9d8d2;background:#000}
+  .marco iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+  .compu{aspect-ratio:1440/900}
+  .compu iframe{width:1440px;height:900px}
+  .cel{width:min(100%,300px);aspect-ratio:390/844}
+  .cel iframe{width:390px;height:844px}
+  .hoy img{width:100%;border:1px solid #d9d8d2}
+  .hoy .hoy-cel{width:min(100%,300px)}
+  @media (max-width:760px){main{padding:22px 16px 48px}.fila{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>El Aljibe</h1>
+  <p class="bajada">Para la videollamada con María (16/12, 18 h). Cuatro direcciones de arte con el mismo contenido. Cada marco se puede recorrer.</p>
+
+  <h2>Para la llamada · compu</h2>
+  <div class="fila" style="grid-template-columns:repeat(2,1fr)">
+    <div class="col"><b><a href="landing/?v=d" target="_blank">D · El jardín</a></b><span style="min-height:0">Blanco y verde, serif fina y la foto del aljibe a sangre.</span>
+      <div class="marco compu"><iframe src="landing/?v=d" title="D · El jardín en compu"></iframe></div></div>
+    <div class="col"><b><a href="landing/?v=e" target="_blank">E · El río</a></b><span style="min-height:0">Azul y celeste, letra fina en mayúsculas, píldoras y fotos en cápsula. Portada con la barranca.</span>
+      <div class="marco compu"><iframe src="landing/?v=e" title="E · El río en compu"></iframe></div></div>
+    <div class="col"><b><a href="landing/?v=f" target="_blank">F · El amarillo</a> <span class="reco">recomendada</span></b><span style="min-height:0">Amarillo del aljibe y verde, letra gruesa y esquinas redondas. Portada con la casa.</span>
+      <div class="marco compu"><iframe src="landing/?v=f" title="F · El amarillo en compu"></iframe></div></div>
+    <div class="col"><b><a href="landing/?v=g" target="_blank">G · La flor</a></b><span style="min-height:0">Carmín de las flores sobre gris claro y blanco, serif de alto contraste. Portada con el titular entre dos fotos.</span>
+      <div class="marco compu"><iframe src="landing/?v=g" title="G · La flor en compu"></iframe></div></div>
+  </div>
+  <h2>Para la llamada · celular</h2>
+  <div class="fila" style="grid-template-columns:repeat(4,1fr)">
+    <div class="col"><b>D · El jardín</b><div class="marco cel"><iframe src="landing/?v=d" loading="lazy" title="D · El jardín en celular"></iframe></div></div>
+    <div class="col"><b>E · El río</b><div class="marco cel"><iframe src="landing/?v=e" loading="lazy" title="E · El río en celular"></iframe></div></div>
+    <div class="col"><b>F · El amarillo</b><div class="marco cel"><iframe src="landing/?v=f" loading="lazy" title="F · El amarillo en celular"></iframe></div></div>
+    <div class="col"><b>G · La flor</b><div class="marco cel"><iframe src="landing/?v=g" loading="lazy" title="G · La flor en celular"></iframe></div></div>
+  </div>
+</main>
+<script>
+  // Escala cada iframe al ancho de su marco
+  const escalar = () => document.querySelectorAll('.marco').forEach(m => {
+    const f = m.querySelector('iframe');
+    f.style.transform = 'scale(' + (m.clientWidth / f.offsetWidth) + ')';
+  });
+  addEventListener('resize', escalar);
+  escalar();
+</script>
+</body>
+</html>
